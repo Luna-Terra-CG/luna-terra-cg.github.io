@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en_NS">
+
+<head>
+  <title>Key2 LineageOS stuff</title>
+  <link rel="icon" type="image/x-icon" href="../assets/nonbinary.ico">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Oxygen:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../colors.css">
+  <link rel="stylesheet" href="../sidebar.css">
+<style>
+
+:root {
+  --accent: var(--mauve) !important;
+  --accent-alt: color-mix(in oklab, var(--accent) 80%, var(--overlay2)) !important;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0px;
+}
+p, h4, h3 {
+  margin: 0px;
+}
+/* link text */
+a:link {
+  color: var(--mauve);
+}
+a:visited {
+  color: var(--pink);
+}
+a:hover {
+  color: var(--pink);
+}
+a:active {
+  color: var(--sky);
+}
+/* highlight */
+::-moz-selection {
+  color: var(--base);
+  background: var(--accent-alt);
+  text-shadow: none !important;
+}
+::selection {
+  color: var(--base);
+  background: var(--accent-alt);
+  background-color: var(--accent-alt) !important;
+  text-shadow: none !important;
+}
+
+/* background */
+.background {
+  background: linear-gradient(165deg in oklab, color-mix(var(--base) 59%, var(--mantle) ), color-mix(var(--accent) 40%, var(--surface0)));
+  position: fixed;
+  top: 0px;
+  bottom: 0px;
+  right: 0px;
+  left: 0px;
+}
+.background_stars {
+  background-image: url("../assets_hwbm/background.png");
+  background-repeat: repeat;
+  position: fixed;
+  top: 0px;
+  bottom: 0px;
+  right: 0px;
+  left: 0px;
+}
+.background_scanLines {
+  background-image: url("../assets/scanlines.png");
+  background-repeat: repeat;
+  opacity: 0.135;
+  position: fixed;
+  top: 0px;
+  bottom: 0px;
+  right: 0px;
+  left: 0px;
+}
+.container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  position: fixed;
+}
+
+/* change active tab color */
+.sidebar_wiki {
+  background: var(--accent-alt);
+  color: var(--base);
+  outline: 2px solid var(--accent-alt);
+}
+.sidebar_wiki:hover {
+  outline: 2px solid var(--accent-alt);
+}
+
+/* background bit*/
+:root {
+  --article-padding: 15%;
+}
+.jank {
+  display: flex;
+  flex-direction: row;
+  height: 100%;
+  width: 100%;
+  z-index: 100;
+}
+.article_container {
+  flex-grow: 3;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(170deg in oklab, color-mix(in oklab, var(--base) 45%, transparent) , color-mix(in oklab, color-mix(in oklab, var(--base) 90%, var(--accent)) 57%, transparent));
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+.article_contents {
+  color: var(--text);
+  padding-left: 25px;
+  padding-right: 12px;
+  width: auto;
+  margin-right: var(--article-padding);
+}
+.back_flexbox {
+  height: 100%;
+  width: 100%;
+  padding: 15px;
+  width: fit-content;
+}
+.article_flexbox {
+  flex-grow: 3;
+  height: auto;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+}
+
+/* back bottom */
+#back_button {
+  text-transform: uppercase;
+  font-size: 16px;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-weight: 600;
+  color: var(--text) !important;
+  background: rgba(var(--base-rgb), 0.8);
+  backdrop-filter: blur(2px);
+  margin-top: 20px;
+  border: 2px solid var(--text);
+  padding: 4px;
+  width: 100px;
+  text-align: center;
+
+  p {
+    text-decoration: none !important;
+    color: inherit !important;
+  }
+}
+
+/* the header ig :shrug: */
+#header {
+  background: color-mix(in oklab, var(--mantle) 30%, transparent);
+  width: 100%;
+  height: 28px;
+  min-height: 28px;
+  backdrop-filter: blur(1px);
+}
+#header_text {
+  display: inline;
+  font-family: oxygen;
+  font-weight: 300;
+  font-size: 16px;
+  vertical-align: middle;
+  color: var(--subtext1);
+  text-align: left;
+  margin-left: 18px;
+}
+
+/* open/close articles */
+#article_rootInstall{display:none}
+#article_rootInstall:not(:checked) + #article_rootInstall_contents {
+  display: none;
+}
+
+/* gnereal stuff */
+.article_title {
+  color: var(--text);
+  width: auto;
+  margin-right: var(--article-padding);
+  text-shadow: 2px 2px 10px color-mix(in oklab, var(--mantle) 70%, transparent);
+}
+.article_name {
+  text-transform: uppercase;
+  margin-top: 4px;
+  margin-bottom: 4px;
+  font-weight: 500;
+  font-size: 17px;
+  font-family: "IBM Plex Sans", sans-serif;
+}
+.article_name_divider {
+  height: 2px;
+  background: var(--text);
+  margin-top: 8px;
+  margin-bottom: 8px;
+  min-height: 2px;
+  box-shadow: 2px 2px 10px color-mix(in oklab, var(--mantle) 70%, transparent);
+}
+.article_date {
+  font-size: 15px;
+  font-family: "Oxygen", sans-serif;
+}
+.article-date-var {
+  font-family: "IBM Plex Sans", sans-serif;
+  font-style: normal;
+  text-transform: uppercase;
+  font-weight: 480;
+  font-size: 14px;
+}
+.article_arrow {
+  height: 25px;
+  display: flex;
+  float: right;
+  rotate: 90deg;
+  margin-top: 8px;
+  margin-right: 5px;
+}
+.article_date, .article_name, .article_name_divider {
+  margin-left: 20px;
+}
+/* text stuff */
+.article_text {
+  word-wrap: break-word;
+  font-family: "Oxygen", sans-serif;
+  font-size: 16px;
+  margin-bottom: 3px;
+  font-weight: 500;
+  text-shadow: 2px 2px 10px color-mix(in oklab, var(--mantle) 70%, transparent);
+}
+.article_code {
+  background-color: color-mix(in oklab, var(--surface0) 10%, transparent);
+  border: 1px solid var(--surface1);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 400;
+  margin-right: 1px;
+  margin-left: 1px;
+  padding-left: 2px;
+  padding-right: 2px;
+  font-family: "IBM Plex Sans", sans-serif;
+}
+.article_list {
+  margin: 2px;
+  margin-top: 0px;
+  padding-inline-start: 15px;
+}
+li {
+  margin-top: 2px;
+  margin-bottom: 2px;
+  height: fit-content;
+}
+.article_header {
+  font-family: "IBM Plex Sans", sans-serif;
+  text-transform: uppercase;
+  margin-top: 4px;
+  margin-bottom: 4px;
+  color: var(--text);
+  font-weight: 500 !important;
+  text-shadow: 2px 2px 10px color-mix(in oklab, var(--mantle) 80%, transparent);
+}
+.article_divider {
+  background: transparent;
+  height: 10px;
+  min-height: 10px;
+}
+.article_divider_small {
+  background: transparent;
+  height: 3px;
+  min-height: 3px;
+}
+footer {
+  color: var(--text);
+  width: 100%;
+  text-align: center;
+  background: color-mix(in oklab, var(--mantle) 30%, transparent);
+  margin-top: auto;
+  font-size: 15px;
+  padding-top: 2px;
+  padding-bottom: 2px;
+  font-family: "Oxygen", sans-serif
+}
+
+</style>
+</head>
+
+<body>
+  <div class="container">
+    <aside class="background">
+      <p class="background_stars"></p>
+      <p class="background_scanLines"></p>
+    </aside>
+    <div class="jank">
+      <div class="back_flexbox">
+        <a href="../wiki.html"><div id="back_button">
+          <p>back</p>
+        </div></a>
+      </div>
+      <div class="article_flexbox">
+
+        <div class="article_container">
+          <div id="header">
+            <p id="header_text">wiki/BB10 Rooting</p>
+          </div>
+          <h4 class="article_header" style="margin-left:20px;margin-right:var(--article-padding);">This page is unofficial and not affiliated will oleksandr in anyway.</h4>
+
+          <label for="article_rootInstall" class="article_title">
+            <p class="article_name_divider"></p>
+            <svg class="article_arrow" viewBox="0 0 54 85" xmlns="http://www.w3.org/2000/svg">
+              <path fill="currentColor" d="M 5.7562988,79.218243 0.03683021,73.436486 15.522985,57.969213 31.00914,42.50194 15.50457,26.969301 0,11.436663 5.7766512,5.7183321 11.553301,0 32.77665,21.247858 54,42.495716 32.737884,63.747858 11.475767,85 Z"></path>
+            </svg>
+            <h3 class="article_name">Installing a rooted autoloader (autoroot v4)</h3>
+            <p class="article_date"><var class="article-date-var">Last editied:</var> 22 Dec 2026</p>
+          </label>
+          <input type="checkbox" id="article_rootInstall" name="article_rootInstall">
+            <div class="article_contents" id="article_rootInstall_contents">
+              <p class="article_divider"></p>
+
+              <h4 class="article_header">Requirements</h4>
+                <p class="article_text">A reliable Usb A to micro USB cable, this process is untested on USB C modded devices</p>
+                <p class="article_text">A Windows, Linux or Macintosh computer</p>
+                <p class="article_text">If your using a different OS you'll need to compile <a href="https://github.com/bb10root/bb10mt">bb10mt</a>.</p>
+                <p class="article_text">(Windows) You may need to install the BlackBerry desktop software, you can get that <a href="https://archive.lunar-project.org/BlackBerry%2010/Desktop%20Software/BlackBerry%20Desktop%20Software%20%5BBlend%20%26%20Link%5D/">here</a></p>
+                <p class="article_text">You have the same OS version that your rooting installed</p>
+              <p class="article_divider_small"></p>
+
+              <h4 class="article_header">Notes</h4>
+                <p class="article_text">This is currently updated for autoroot v4, not the seemingly more experimental v4.5 or v4.6 versions.</p>
+                <p class="article_text">If you have a STL100-1 Z10 you need to use BlackBerry 10.3.1.2744, there are no pre-made autoloaders for it right now.</p>
+                <p class="article_text">The Q10 and Q5 use the same autoloader.</p>
+                <p class="article_text">The Z30, Q20, and Leap use the same autoloader.</p>
+                <p class="article_text">If you don't know the path of a file you can just drag it into your terminal window</p>
+                <p class="article_text">If you get a red LED blink pattern after flashing it didn't flash correctly, try again and make sure your flashing the 2 parts of the autoloader in the correct order.</p>
+                <p class="article_text">To open a command prompt to specific location on windows click on explorer's address bar type cmd.exe and press enter.</p>
+              <p class="article_divider_small"></p>
+
+              <h4 class="article_header"> Using a pre made autoloader</h4>
+                <p class="article_text">Note: This ONLY works on windows, if your using a different OS you have to patch your own autoloader</p>
+                <p class="article_text">Download Oleksand's  pre made autoloaders from <a href="https://mega.nz/folder/2UoCCA6S#ZoIqrqh36JSSvIEI2xlSzA">here</a> (reuploaded from telegram by zsavajji, thank you!)</p>
+                <p class="article_text">Fully power off you device and DO NOT plug it in yet (the flasher doesn't always see the device if it's powered on).</p>
+                <p class="article_text">Run the .exe file with _os in the name</p>
+                <p class="article_text">Plug your phone it to the computer (you MUST plug it in after running the .exe)</p>
+                <p class="article_text">Then run the .exe file with _radio in the name</p>
+                <p class="article_text">Note: If you run them in the wrong order it will not boot and you'll have to try again!</p>
+                <p class="article_text">Unlock and wait for the root notification to show up, don't use the phone at all while waiting.</p>
+                <p class="article_text">Note: This can take around 10 minutes on the first boot but it only takes one or 2 afterwards.</p>
+              <p class="article_divider_small"></p>
+
+              <h4 class="article_header">Building you own autoloader</h4>
+                <p class="article_text">Fully power off you device and do NOT plug it in yet</p>
+                <p class="article_text">You'll need to download a BlackBerry 10 autoloader, the autoroot developer Oleksandr recommends getting them from <a href="bbviet.info">bbviet.info</a> (if you already have one you can reuse it)</p>
+                <p class="article_text">Note: If you there are multiable autoloaders for your phone you can find your model number in Settings/About/Model Number to ree which one is compatible.</p>
+                <p class="article_text">Next download autoroot v4 from <a href="https://bb10.root.sx/blog/autoroot-v4/autoroot_v4.zip">https://bb10.root.sx/blog/autoroot-v4/autoroot_v4.zip</a></p>
+                <p class="article_text">Extract the .7z and .zip files you just downloaded</p>
+                <p class="article_text">To make this easier move the autoloader's .exe file into the autoroot_v4 folder</p>
+                <p class="article_text">Note: (Windows) You may need to get the libusb and lzo2.dll files from <a href="https://bb10.root.sx/blog/pre-rooted-autoloaders-v3">the bottom of this page</a> (i don't have the time to test if it's needed right now)</p>
+              <p class="article_divider_small"></p>
+                <p class="article_text">Open a terminal/command prompt in the autoroot_v4 folder</p>
+                <p class="article_text">The example commands will use the linux name of the bb10mt binary, if your on a different os replace bb10mt with the binary for your os; bb10mt.exe (windows), bb10mt_x64_darwin (intel mac), bb10mt_aarch64_darwin (M series mac).</p>
+                <p class="article_text">You'll also need to replace example_autoloader with the name of your autoloader file.</p>
+                <p class="article_text">Run the following comand in your terminal/command prompt</p>
+                <p class="article_text"><code class="article_code">bb10mt batch -i example_autoloader.exe -s patch.txt</code></p>
+                <p class="article_text">After that finishes you will have a tmp_(5 random charecters) folder, open it in your file manager.</p>
+                <p class="article_text">(Windows) Run example_autoloader_os.exe</p>
+                <p class="article_text">(Linux/Mac) Run <code class="article_code">bb10mt flash -i tmp_(5 random charecters)/example_autoloader.0.unsigned,tmp_(5 random charecters)/example_autoloader.1.signed</code> in you terminal</p>
+                <p class="article_text">Plug your device into your computer once you get see a <code class="article_code">Connecting to bootrom...</code> messsage</p>
+                <p class="article_text">(Windows) Note: The LED should be blinking red after it finishes</p>
+                <p class="article_text">(Windows) Run example_autoloader_radio.exe</p>
+                <p class="article_text">The flashing is done now!</p>
+                <p class="article_text">Unlock and wait for the root notification to show up, don't use the phone at all while waiting.
+                <p class="article_text">Note: This can take around 10 minutes on the first boot but it only takes one or 2 afterwards.
+              <p class="article_divider_small"></p>
+
+              <p class="article_divider"></p>
+
+            </div>
+          <p class="article_name_divider" style="width:auto;margin-right:var(--article-padding);"></p>
+
+          <footer>
+            <p>CC BY-SA 4.0 license - hosted on <a href="https://daphnis-past-midnight.nekoweb.org/wiki/key2.html">nekoweb.org</a> &amp; <a href="https://luna-terra-cg.github.io/public/wiki/bb10.html">github.io</a> - <a href="https://github.com/Luna-Terra-CG/luna-terra-cg.github.io.git">source code</a> - <a href="https://github.com/catppuccin/catppuccin">catppuccin colors</a></p>
+          </footer>
+        </div> <!-- .article_container -->
+
+      </div> <!-- .article_flexbox -->
+    </div> <!-- .jank -->
+  </div>
+</body>
+</html>
