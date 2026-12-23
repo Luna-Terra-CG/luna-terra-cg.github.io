@@ -2,7 +2,7 @@
 <html lang="en_NS">
 
 <head>
-  <title>Key2 LineageOS stuff</title>
+  <title>BB10 Rooting</title>
   <link rel="icon" type="image/x-icon" href="../assets/nonbinary.ico">
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Oxygen:wght@300;400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../colors.css">
@@ -310,7 +310,7 @@ footer {
           <div id="header">
             <p id="header_text">wiki/BB10 Rooting</p>
           </div>
-          <h4 class="article_header" style="margin-left:20px;margin-right:var(--article-padding);">This page is unofficial and not affiliated will oleksandr in anyway.</h4>
+          <h4 class="article_header" style="margin-left:20px;margin-right:var(--article-padding);">This page is unofficial and not affiliated will oleksandr or anyone else that works on AutoRoot.</h4>
 
           <label for="article_rootInstall" class="article_title">
             <p class="article_name_divider"></p>
@@ -333,7 +333,7 @@ footer {
               <p class="article_divider_small"></p>
 
               <h4 class="article_header">Notes</h4>
-                <p class="article_text">This is currently updated for autoroot v4, not the seemingly more experimental v4.5 or v4.6 versions.</p>
+                <p class="article_text">Flashing a rooted autoloader will fully bypass the setup screen</p>
                 <p class="article_text">If you have a STL100-1 Z10 you need to use BlackBerry 10.3.1.2744, there are no pre-made autoloaders for it right now.</p>
                 <p class="article_text">The Q10 and Q5 use the same autoloader.</p>
                 <p class="article_text">The Z30, Q20, and Leap use the same autoloader.</p>
@@ -342,14 +342,15 @@ footer {
                 <p class="article_text">To open a command prompt to specific location on windows click on explorer's address bar type cmd.exe and press enter.</p>
               <p class="article_divider_small"></p>
 
-              <h4 class="article_header"> Using a pre made autoloader</h4>
+              <h4 class="article_header">Using a pre made autoloader</h4>
                 <p class="article_text">Note: This ONLY works on windows, if your using a different OS you have to patch your own autoloader</p>
                 <p class="article_text">Download Oleksand's  pre made autoloaders from <a href="https://mega.nz/folder/2UoCCA6S#ZoIqrqh36JSSvIEI2xlSzA">here</a> (reuploaded from telegram by zsavajji, thank you!)</p>
                 <p class="article_text">Fully power off you device and DO NOT plug it in yet (the flasher doesn't always see the device if it's powered on).</p>
                 <p class="article_text">Run the .exe file with _os in the name</p>
-                <p class="article_text">Plug your phone it to the computer (you MUST plug it in after running the .exe)</p>
-                <p class="article_text">Then run the .exe file with _radio in the name</p>
-                <p class="article_text">Note: If you run them in the wrong order it will not boot and you'll have to try again!</p>
+                <p class="article_text">Plug your device into your computer once you get get a <code class="article_code">Connecting to Bootrom:</code> messsage (it may take around 20 seconds for it appear)</p>
+                <p class="article_text">Enter your device's password if you have one set</p>
+                <p class="article_text">Note: It's normal that the LED will throw an error code, the phone auto reboots after flashing an autoloader but can't boot because you haven't flashed radio yet.</p>
+                <p class="article_text">Run the .exe file with _radio in the name</p>
                 <p class="article_text">Unlock and wait for the root notification to show up, don't use the phone at all while waiting.</p>
                 <p class="article_text">Note: This can take around 10 minutes on the first boot but it only takes one or 2 afterwards.</p>
               <p class="article_divider_small"></p>
@@ -357,22 +358,27 @@ footer {
               <h4 class="article_header">Building you own autoloader</h4>
                 <p class="article_text">Fully power off you device and do NOT plug it in yet</p>
                 <p class="article_text">You'll need to download a BlackBerry 10 autoloader, the autoroot developer Oleksandr recommends getting them from <a href="bbviet.info">bbviet.info</a> (if you already have one you can reuse it)</p>
-                <p class="article_text">Note: If you there are multiable autoloaders for your phone you can find your model number in Settings/About/Model Number to ree which one is compatible.</p>
+                <p class="article_text">Note: If you there are multiable autoloaders for your phone you can find your model number in Settings/About/Model Number to see which one is compatible.</p>
                 <p class="article_text">Next download autoroot v4 from <a href="https://bb10.root.sx/blog/autoroot-v4/autoroot_v4.zip">https://bb10.root.sx/blog/autoroot-v4/autoroot_v4.zip</a></p>
                 <p class="article_text">Extract the .7z and .zip files you just downloaded</p>
                 <p class="article_text">To make this easier move the autoloader's .exe file into the autoroot_v4 folder</p>
+                <img src="bb10/bb10mt.webp" style="width:440px;margin:12px;"/>
                 <p class="article_text">Note: (Windows) You may need to get the libusb and lzo2.dll files from <a href="https://bb10.root.sx/blog/pre-rooted-autoloaders-v3">the bottom of this page</a> (i don't have the time to test if it's needed right now)</p>
-              <p class="article_divider_small"></p>
+                <p class="article_divider_small"></p>
                 <p class="article_text">Open a terminal/command prompt in the autoroot_v4 folder</p>
                 <p class="article_text">The example commands will use the linux name of the bb10mt binary, if your on a different os replace bb10mt with the binary for your os; bb10mt.exe (windows), bb10mt_x64_darwin (intel mac), bb10mt_aarch64_darwin (M series mac).</p>
                 <p class="article_text">You'll also need to replace example_autoloader with the name of your autoloader file.</p>
                 <p class="article_text">Run the following comand in your terminal/command prompt</p>
                 <p class="article_text"><code class="article_code">bb10mt batch -i example_autoloader.exe -s patch.txt</code></p>
+                <img src="bb10/patch.webp" style="width:440px;margin:12px;"/>
                 <p class="article_text">After that finishes you will have a tmp_(5 random charecters) folder, open it in your file manager.</p>
+                <img src="bb10/output.webp" style="width:440px;margin:12px;"/>
                 <p class="article_text">(Windows) Run example_autoloader_os.exe</p>
                 <p class="article_text">(Linux/Mac) Run <code class="article_code">bb10mt flash -i tmp_(5 random charecters)/example_autoloader.0.unsigned,tmp_(5 random charecters)/example_autoloader.1.signed</code> in you terminal</p>
-                <p class="article_text">Plug your device into your computer once you get see a <code class="article_code">Connecting to bootrom...</code> messsage</p>
-                <p class="article_text">(Windows) Note: The LED should be blinking red after it finishes</p>
+                <p class="article_text">Plug your device into your computer once you get see a <code class="article_code">Connecting to bootrom</code> messsage</p>
+                <p class="article_text">Enter your device's password if you have one set</p>
+                <img src="bb10/bootrom.webp" style="width:440px;margin:12px;"/>
+                <p class="article_text">(Windows) Note: It's normal that the LED will throw an error code, the phone auto reboots after flashing an autoloader but can't boot because you haven't flashed radio yet.</p>
                 <p class="article_text">(Windows) Run example_autoloader_radio.exe</p>
                 <p class="article_text">The flashing is done now!</p>
                 <p class="article_text">Unlock and wait for the root notification to show up, don't use the phone at all while waiting.
@@ -385,7 +391,7 @@ footer {
           <p class="article_name_divider" style="width:auto;margin-right:var(--article-padding);"></p>
 
           <footer>
-            <p>CC BY-SA 4.0 license - hosted on <a href="https://daphnis-past-midnight.nekoweb.org/wiki/key2.html">nekoweb.org</a> &amp; <a href="https://luna-terra-cg.github.io/public/wiki/bb10.html">github.io</a> - <a href="https://github.com/Luna-Terra-CG/luna-terra-cg.github.io.git">source code</a> - <a href="https://github.com/catppuccin/catppuccin">catppuccin colors</a></p>
+            <p>CC BY-SA 4.0 license - hosted on <a href="https://daphnis-past-midnight.nekoweb.org/wiki/bb10.html">nekoweb.org</a> &amp; <a href="https://luna-terra-cg.github.io/public/wiki/bb10.html">github.io</a> - <a href="https://github.com/Luna-Terra-CG/luna-terra-cg.github.io.git">source code</a> - <a href="https://github.com/catppuccin/catppuccin">catppuccin colors</a></p>
           </footer>
         </div> <!-- .article_container -->
 
