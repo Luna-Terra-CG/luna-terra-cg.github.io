@@ -181,6 +181,10 @@ a:active {
 #article_rootInstall:not(:checked) + #article_rootInstall_contents {
   display: none;
 }
+#article_apps{display:none}
+#article_apps:not(:checked) + #article_apps_contents {
+  display: none;
+}
 
 /* gnereal stuff */
 .article_title {
@@ -386,7 +390,66 @@ footer {
               <p class="article_divider_small"></p>
 
               <p class="article_divider"></p>
+            </div>
+          <p class="article_name_divider" style="width:auto;margin-right:var(--article-padding);"></p>
 
+          <label for="article_apps" class="article_title">
+            <p class="article_name_divider"></p>
+            <svg class="article_arrow" viewBox="0 0 54 85" xmlns="http://www.w3.org/2000/svg">
+              <path fill="currentColor" d="M 5.7562988,79.218243 0.03683021,73.436486 15.522985,57.969213 31.00914,42.50194 15.50457,26.969301 0,11.436663 5.7766512,5.7183321 11.553301,0 32.77665,21.247858 54,42.495716 32.737884,63.747858 11.475767,85 Z"></path>
+            </svg>
+            <h3 class="article_name">Community made apps</h3>
+            <p class="article_date"><var class="article-date-var">Last editied:</var> 24 Dec 2026</p>
+          </label>
+          <input type="checkbox" id="article_apps" name="article_apps">
+            <div class="article_contents" id="article_apps_contents">
+              <p class="article_divider"></p>
+
+              <h4 class="article_header"> App repositories</h4>
+                <p class="article_text"><a href="https://www.lunar-project.org/">Lunar project</a>: A mostly complete archive of the apps made before the shutdown of the online services, most paid apps are missing.
+                <p class="article_text"><a href="https://barinstaller.online/">Bar installer</a>: This is where most of the new apps are being published. It's native client can install local .bar files without a computer
+                <p class="article_text"><a href="https://rubus.whytofly.de/">Rubus</a>: Only has apps added by the store runner right now, it similarly to F-Droid and Cydia other repos can be added to a compatible client
+                <p class="article_text"><a href="https://myblackberry.ru/en/blackberry-world/">MyBlackBerry</a>: It's really only useful if you need the clients for russian services that the store runner makes. Almost all of the apps are also on bar installer.
+                <p class="article_text"><a href="https://cyberberry.vercel.app/">CyberBerry App Store</a>: It's mainly just for cyberberry's subscription based apps, if you buy the subscription you may need to continue paying it to retain access to the apps because of the DRM.
+              <p class="article_divider_small"></p>
+
+              <h4 class="article_header">Catagorization</h4>
+                <p class="article_text">🤖 Completely or mostly AI/LLM generated</p>
+                <p class="article_text">🌐 Available on Bar Installer</p>
+                <p class="article_text">🚯 Source code is published but changes can not be contributed back (Closed contibution)</p>
+                <p class="article_text">To lessen the chances of distibuting malware only things that I can find the source code to will be added here</p>
+              <p class="article_divider_small"></p>
+
+              <h4 class="article_header">System utilites</h4>
+                <p class="article_text"><a href="https://github.com/zsavajji/bb10-volte">BB10-VoLTE</a> 🤖: Enables VoLTE (4g calling) and WiFi Calling, install instructions are on the linked page</p>
+                <p class="article_text"><a href="https://github.com/jbraddockm/trellis">Trellis</a> 🤖?: Adds TLS 1.3 and OAuth2 account support to the built in apps and librarys</p>
+                <p class="article_text"><a href="https://github.com/doctorrokter/Tweaker">Tweaker</a> 🤖🌐🚯: Adds newer emojis, more language fonts, Hub dark mode and updates root certificates.</p>
+                <p class="article_text"><a href="https://github.com/zsavajji/tendrive">Tendrive</a> 🤖🌐: Adds support for modern online storage to the built in file manager</p>
+                <p class="article_text"><a href="https://rubus.whytofly.de/packages.html#bb10-newdroid">newdroid</a> 🤖🚯: Updates the android runtime to be compatible with apps for android 6.0</p>
+              <p class="article_divider_small"></p>
+
+              <h4 class="article_header">Messaging clients</h4>
+                <p class="article_text"><a href="https://github.com/Czeslaw102/SignalBerry">SignalBerry</a>: Signal client</p>
+                <p class="article_text"><a href="https://github.com/BBerryLife/bbcord">BBcord</a >🌐: Discord client, it donsn't support voice calls but almost all text features work</p>
+                <p class="article_text"><a href="https://github.com/BBerryLife/Zalo10">Zalo10</a> 🌐: Zalo client, voice calls are still experimental</p>
+                <p class="article_text"><a href="https://github.com/zsavajji/tengram">Tengram</a> 🤖🌐: Telegram client</p>
+                <p class="article_text"><a href="https://github.com/zsavajji/hyperberry">Hyperberry</a> 🤖🌐: WhatsApp client, it works using the multi device api</p>
+              <p class="article_divider_small"></p>
+
+              <h4 class="article_header">Multimedia</h4>
+                <p class="article_text"><a href="https://github.com/zsavajji/bbytmusic">BBMusic</a> 🤖🌐: YouTube Music client</p>
+                <p class="article_text"><a href="https://github.com/BBerryLife/bbtube">bbtube</a> 🌐: YouTube client, this is a fork of the client by AlexeyGurevsky</p>
+              <p class="article_divider_small"></p>
+
+              <h4 class="article_header">Misc</h4>
+                <p class="article_text"><a href="https://github.com/roman-kozachenko/habb">habb</a> 🤖🌐: A Home Assistant client</p>
+                <p class="article_text"><a href="https://github.com/BBerryLife/Facebook10">Facebook10</a>: Facebook client</p>
+                <p class="article_text"><a href="https://github.com/BBerryLife/SmartList10">SmartList10</a> 🌐: To-Do list app</p>
+                <p class="article_text"><a href="https://rubus.whytofly.de/packages.html#bb10-touchhle-installer">TouchHLE</a> 🤖🚯: Port of the TouchHLE iOS runtime, only works with iPA files for iOS 4.0.x and lower</p>
+                <p class="article_text"><a href="https://github.com/ItsLaurelNotYanny/localsend-bb10">Localsend</a>🤖: Localsend client, it doesn't support sending messages</p>
+              <p class="article_divider_small"></p>
+
+              <p class="article_divider"></p>
             </div>
           <p class="article_name_divider" style="width:auto;margin-right:var(--article-padding);"></p>
 
